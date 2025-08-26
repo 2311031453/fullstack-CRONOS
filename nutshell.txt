@@ -1,0 +1,36 @@
+ALTER TABLE orders ADD COLUMN logistics_id INTEGER REFERENCES logistics(id);
+
+CREATE TABLE stock (
+    id SERIAL PRIMARY KEY,
+    farmer_id INTEGER REFERENCES userfarmer(id) UNIQUE,
+    quantity_kg DECIMAL(10,2) DEFAULT 0,
+    price_per_kg DECIMAL(10,2) DEFAULT 65000,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE order_tracking (
+    id SERIAL PRIMARY KEY,
+    order_id INTEGER,
+    order_type VARCHAR(10) CHECK (order_type IN ('client', 'farmer')),
+    status VARCHAR(50) NOT NULL,
+    location VARCHAR(255),
+    notes TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE orders (
+    id SERIAL PRIMARY KEY,
+    client_id INTEGER REFERENCES userclient(id),
+    farmer_id INTEGER REFERENCES userfarmer(id),
+    role_created VARCHAR(20) NOT NULL CHECK (role_created IN ('client','farmer')),
+    quantity_kg DECIMAL(10,2) NOT NULL,
+    total_price DECIMAL(15,2) NOT NULL,
+    delivery_method VARCHAR(50) NOT NULL CHECK (delivery_method IN ('pickup', 'delivery')),
+    vehicle_type VARCHAR(50),
+    status VARCHAR(50) DEFAULT 'pending' 
+         CHECK (status IN ('pending', 'approved', 'shipped', 'delivered', 'completed', 'cancelled')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
