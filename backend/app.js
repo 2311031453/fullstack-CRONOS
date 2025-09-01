@@ -1,4 +1,4 @@
-//backend/app.js
+// backend/app.js
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
@@ -8,6 +8,13 @@ const morgan = require('morgan');
 const authRoutes = require('./routes/authRoutes');
 const farmerRoutes = require('./routes/farmerRoutes');
 const clientRoutes = require('./routes/clientRoutes');
+
+// Import routes baru
+const farmLocationRoutes = require('./routes/farmLocationRoutes');
+const shrimpSeedRoutes = require('./routes/shrimpSeedRoutes');
+const feedRoutes = require('./routes/feedRoutes');
+const traceabilityRoutes = require('./routes/traceabilityRoutes');
+
 const errorMiddleware = require('./middlewares/errorMiddleware');
 
 const app = express();
@@ -44,7 +51,11 @@ app.use(limiter);
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/farmer', farmerRoutes);
+app.use('/api/farmer/locations', farmLocationRoutes);
+app.use('/api/farmer/seeds', shrimpSeedRoutes);
+app.use('/api/farmer/feed', feedRoutes);
 app.use('/api/client', clientRoutes);
+app.use('/api/traceability', traceabilityRoutes); // Route terpisah untuk traceability
 
 // Error handling middleware
 app.use(errorMiddleware);

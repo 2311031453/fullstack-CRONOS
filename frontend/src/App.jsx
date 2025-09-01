@@ -6,7 +6,7 @@ import { CssBaseline } from '@mui/material';
 import { AuthProvider } from './context/AuthContext';
 import theme from './theme';
 import Header from './components/Shared/Header';
-import Homepage from './components/Homepage'; // Add this import
+import Homepage from './components/Homepage';
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
 import FarmerDashboard from './components/Farmer/Dashboard';
@@ -50,7 +50,7 @@ function App() {
                   height: '100vh',
                   fontSize: '5rem',
                   fontWeight: 'bold',
-                  background: 'linear-gradient(to right, #ffffff, #8A00E0FF)',
+                  background: 'linear-gradient(to right, #9ACD9DFF, #A3DA68FF)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent'
                 }}>

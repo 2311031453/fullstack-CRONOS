@@ -1,10 +1,10 @@
 {
   
-    "name": "vaname-traceability-backend",
+    "name": "CRONOS",
   
     "version": "1.0.0",
   
-    "description": "Backend for Vaname Traceability System",
+    "description": "Backend for CRONOS",
   
     "main": "app.js",
   
